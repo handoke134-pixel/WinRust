@@ -7,8 +7,8 @@ use super::*;
 // The wall-clock slide keeps these per style: same curve, the durations the two styles always had.
 const DOCK_SHOW_MS: f32 = 200.0;
 const DOCK_HIDE_MS: f32 = 150.0;
-const BAR_SHOW_MS: f32 = 380.0;
-const BAR_HIDE_MS: f32 = 240.0;
+const BAR_SHOW_MS: f32 = 220.0;
+const BAR_HIDE_MS: f32 = 160.0;
 const BAR_TIMER_MS: u32 = 4;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -28,7 +28,7 @@ impl BarSlide {
             return self.target;
         }
         let dur = span * if self.target > self.p0 { self.show_ms } else { self.hide_ms };
-        let t = (now.saturating_sub(self.t0) as f32 / dur).clamp(0.0, 1.0);
+        let t = 1.0 - (1.0 - t).powi(3);
         self.p0 + (self.target - self.p0) * t
     }
 }
