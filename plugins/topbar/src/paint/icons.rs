@@ -66,7 +66,7 @@ pub(crate) static SAVER: AtomicBool = AtomicBool::new(false);
 /// The colour of the PC's battery: green while plugged in, red at 15 % or less, yellow with the power saver on, `normal`
 /// otherwise. Charging and the low warning outrank the saver, as they do on Windows.
 pub(crate) fn battery_color(pct: i32, ac: bool, saver: bool, normal: u32) -> u32 {
-    if ac { GOOD } else if pct <= 15 { BAD } else if saver { WARN } else { normal }
+    if ac { normal } else if pct <= 15 { BAD } else if saver { WARN } else { normal }
 }
 
 pub(super) unsafe fn battery_level(dc: HDC, b: RECT, pct: i32, ac: bool, col: u32) {
@@ -81,7 +81,7 @@ pub(super) unsafe fn battery_level(dc: HDC, b: RECT, pct: i32, ac: bool, col: u3
     }
     fill(dc, RECT { left, top, right: left + (w * pct / 100).max(sc(1)), bottom }, col, sc(2));
     if ac {
-        bolt(dc, RECT { top: b.top - sc(4), bottom: b.bottom + sc(4), ..b });
+        bolt(dc, b);
     }
 }
 
