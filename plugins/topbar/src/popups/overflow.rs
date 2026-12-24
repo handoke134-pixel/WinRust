@@ -22,7 +22,7 @@ pub(super) fn fly_hint(empty: bool) -> &'static str {
     if empty {
         t!("Больше значков нет", "No more icons", ja: "これ以上アイコンはありません", pt: "Não há mais ícones", zh: "没有更多图标", es: "No hay más iconos", de: "Keine weiteren Symbole", fr: "Plus d’icônes", tr: "Başka simge yok", tw: "沒有更多圖示", uk: "Більше значків немає")
     } else {
-        t!("Средняя кнопка или Ctrl+клик: на панель", "Middle click or Ctrl+click: move to the bar", ja: "中クリックまたは Ctrl+クリック: バーに移動", pt: "Clique do meio ou Ctrl+clique: mover para a barra", zh: "中键或 Ctrl+单击：移到任务栏", es: "Clic central o Ctrl+clic: mover a la barra", fr: "Clic du milieu ou Ctrl+clic\u{00A0}: déplacer vers la barre", tw: "按中鍵或 Ctrl+按一下：移至工作列", uk: "Середня кнопка або Ctrl+клік: на панель")
+        ""
     }
 }
 
@@ -46,7 +46,7 @@ pub(crate) fn fly_dimensions(count: usize, hint_h: i32, cell: i32, pad: i32) -> 
         return (cols, w, hint_h + pad);
     }
     let rows = count.div_ceil(cols) as i32;
-    (cols, w, cell * rows + 2 * pad + hint_h)
+    (cols, w, cell * rows + 2 * pad)
 }
 
 /// Only the overflow scales down when the grid plus its wrapped hint would leave the screen.
